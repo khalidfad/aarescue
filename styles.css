@@ -59,6 +59,7 @@ nav>a:hover{opacity:1}nav>a:hover:after{transform:scaleX(1)}
 .hr{justify-self:end;width:min(470px,100%)}
 .hc{max-width:660px}
 .badge{max-width:100%;display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;border:1px solid rgba(255,196,0,.4);background:rgba(255,196,0,.1);color:var(--y);font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:26px}
+.hero-brand{font-size:clamp(1rem,2vw,1.3rem);letter-spacing:.06em}
 h1{font-size:clamp(2.5rem,4.6vw,4.2rem);font-weight:900;line-height:1.02;letter-spacing:-.045em}
 .ln{display:block;overflow:hidden;padding-bottom:.06em}
 .ln.y{color:var(--y)}
