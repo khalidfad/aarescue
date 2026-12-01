@@ -27,6 +27,17 @@
   var email = document.getElementById('lic-email');
   email.required = false;
   email.previousElementSibling.innerHTML = 'Email <i>(optional)</i>';
+  var choices = form.querySelector('[aria-labelledby="l-lic-service"]');
+  var renewalOption = document.createElement('label');
+  renewalOption.innerHTML = '<input type="radio" name="service" value="Renew international permit"><span><b>Renew international permit</b><small>International driving permit</small></span>';
+  choices.appendChild(renewalOption);
+  function emailRequirement() {
+    var chosen = form.querySelector('input[name="service"]:checked');
+    email.required = !!chosen && chosen.value === 'ECMR';
+    email.previousElementSibling.innerHTML = email.required ? 'Email address' : 'Email <i>(optional)</i>';
+  }
+  form.addEventListener('change', emailRequirement);
+  emailRequirement();
   var renewal = "Renew vehicle documents||Renew driver's licence";
   var dob = document.getElementById('lic-dob').closest('.fd');
   dob.dataset.show += '||' + renewal;
@@ -50,8 +61,8 @@
       [details, application].forEach(function (step) {
         step.querySelectorAll('.fd').forEach(function (field) {
           var allowed = step === details
-            ? field.querySelector('#lic-fullname, #lic-nin, #lic-phone')
-            : field.querySelector('#lic-dob, ' + (isDriver ? '#lic-d_licno, #lic-old_licence' : '#lic-vehicle_papers'));
+            ? field.querySelector('#lic-fullname, #lic-first, #lic-surname, #lic-other, #lic-nin, #lic-phone, #lic-id_doc, #lic-consent')
+            : field.querySelector('#lic-dob, ' + (isDriver ? '#lic-d_licno, #lic-old_licence' : '#lic-vehicle_papers, #l-lic-v_docs'));
           if (!allowed) {
             field.hidden = true;
             field.querySelectorAll('input,select,textarea').forEach(function (input) { input.disabled = true; });
