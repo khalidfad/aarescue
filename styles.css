@@ -667,6 +667,31 @@ html.tire-on input,html.tire-on textarea,html.tire-on select{cursor:text!importa
 .dealer-contact{margin-top:40px;padding:28px;border-radius:18px;background:#fff;border:1px solid var(--l)}
 .dealer-contact p{margin:8px 0 18px}
 
+/* Founder profile */
+.ceo-feature-grid,.ceo-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,64px);align-items:center}
+.ceo-feature-grid img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:24px}
+.ceo-feature-grid small,.ceo-copy small{color:#a97900;font-weight:800;letter-spacing:.1em}
+.ceo-feature-grid h2{margin:10px 0;font-size:clamp(1.8rem,3vw,2.6rem)}
+.ceo-feature-grid p{margin:0 0 22px;color:var(--m)}
+.ceo-layout{grid-template-columns:minmax(0,1.6fr) minmax(240px,.8fr);align-items:start}
+.ceo-copy h2{margin:8px 0 16px}.ceo-copy h3{margin:30px 0 8px}.ceo-copy p{margin:0 0 14px;line-height:1.8;color:var(--m)}
+.ceo-portraits{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ceo-portraits img{width:100%;height:100%;aspect-ratio:1;object-fit:cover;border-radius:18px}.ceo-portraits img:first-child{grid-column:1/-1;aspect-ratio:5/4}
+@media(max-width:700px){.ceo-feature-grid,.ceo-layout{grid-template-columns:1fr}.ceo-portraits{max-width:600px}}
+.ceo-nav{display:flex;gap:10px;flex-wrap:wrap;padding-top:30px}
+.ceo-nav a{padding:9px 15px;border:1px solid var(--l);border-radius:99px;font-weight:700;font-size:.86rem;background:#fff}
+.ceo-nav a:hover,.ceo-nav a:focus-visible{background:var(--y);color:#111;outline-offset:3px}
+.ceo-copy h3,.ceo-portraits{scroll-margin-top:100px}
+.ceo-photo-open{display:block;padding:0;border:0;border-radius:18px;background:#eee;overflow:hidden;cursor:zoom-in}
+.ceo-photo-open:first-child{grid-column:1/-1;aspect-ratio:5/4}
+.ceo-portraits .ceo-photo-open img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;transition:transform .3s ease}
+.ceo-photo-open:hover img{transform:scale(1.04)}
+.ceo-photo-open:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.ceo-dialog{position:fixed;top:50%;left:50%;inset-inline-end:auto;bottom:auto;transform:translate(-50%,-50%);margin:0;padding:14px;border:0;border-radius:16px;background:#111;max-width:94vw;max-height:92dvh;overflow:visible}
+.ceo-dialog::backdrop{background:rgba(0,0,0,.85)}
+.ceo-dialog img{display:block;max-width:calc(94vw - 28px);max-height:calc(92dvh - 28px);width:auto;height:auto;object-fit:contain}
+.ceo-dialog-close{position:absolute;top:20px;right:20px;width:42px;height:42px;border:1px solid #fff;border-radius:50%;background:#111;color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.ceo-dialog-close:focus-visible{outline:3px solid var(--y)}
+
 /* Keep the expanded photo centered in the viewport and cursor above it. */
 .gallery-lightbox{position:fixed;inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;cursor:default}
 .gallery-lightbox-image{cursor:zoom-out}
